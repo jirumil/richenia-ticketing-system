@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+/* Override Tailwind v4's built-in dark variant to use class-based
+   switching instead of the default prefers-color-scheme media query.
+   Applying .dark to <html> activates all dark: prefixes globally. */
+@variant dark (&:where(.dark, .dark *));
+
+/* ─── Cinematic cross-fade: smooth hardware-accelerated theme transitions ─── */
+*,
+*::before,
+*::after {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
+
+/* Exclude transitions that would conflict with intentional UI animations
+   (spinners, drawers, dropdowns, progress bars) */
+.no-theme-transition,
+.no-theme-transition * {
+  transition-property: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+html,
+body {
+  height: 100%;
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #e4e4e7 #ffffff;
+}
+
+html.dark * {
+  scrollbar-color: #27272a #09090b;
+}
